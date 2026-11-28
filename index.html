@@ -1,0 +1,49 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شغف</title><script src="config.js"></script>
+<style>
+@font-face{font-family:Amiri;src:url(fonts/Amiri-Regular.ttf);font-weight:400}@font-face{font-family:Amiri;src:url(fonts/Amiri-Bold.ttf);font-weight:700}
+*{box-sizing:border-box}body{margin:0;font-family:"Sakkal Majalla","Majalla",Amiri,"Traditional Arabic",Tahoma,serif;font-size:19px;background:var(--bg);color:var(--text)}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid #2a2a2a;position:sticky;top:0;background:var(--bg);z-index:5}
+.brand{font-size:28px;color:var(--gold);font-weight:bold}.brand img{height:54px;margin-left:10px;border-radius:6px;vertical-align:middle}.ph{cursor:pointer}.card img.g{cursor:pointer}#mod{display:none;position:fixed;inset:0;background:#000d;z-index:20;align-items:center;justify-content:center;flex-direction:column;padding:16px}#mod.on{display:flex}#mod .big{max-width:92%;max-height:68vh;border-radius:8px}#mod .th{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;justify-content:center}#mod .th img{width:60px;height:56px;object-fit:cover;border-radius:4px;cursor:pointer;border:2px solid transparent}#mod .th img.on{border-color:var(--gold)}
+button{font-family:inherit;cursor:pointer}.cartbtn{background:none;border:1px solid var(--gold);color:var(--gold);padding:8px 16px;border-radius:20px}
+.hero{position:relative;height:min(62vw,560px);min-height:300px;background:url(img/banner.jpg) center/cover no-repeat;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px}
+.hero h1,.hero #en,.hero p{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:600px){.hero{height:72vw;min-height:0;padding-bottom:10px}.hero a{padding:8px 22px;font-size:17px}}
+.hero a{display:inline-block;background:#8a6a1f;color:#fff;padding:12px 30px;border-radius:24px;text-decoration:none;font-weight:bold;box-shadow:0 4px 14px #0006}
+.filters{text-align:center;padding:24px}.filters button{background:none;border:1px solid #444;color:var(--text);padding:6px 16px;border-radius:16px;margin:3px}.filters .on{border-color:var(--gold);color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:0 24px 40px;max-width:1100px;margin:auto}
+.card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid #2a2a2a}
+.ph{height:240px;display:flex;align-items:center;justify-content:center;font-size:44px;color:#c9a24b55;background:linear-gradient(135deg,#2a2210,#111)}.ph img{width:100%;height:100%;object-fit:contain;background:#fff}
+.card .b{padding:14px}.card h3{margin:0 0 6px;color:var(--gold)}.card small{opacity:.7}.price{font-size:18px;margin:8px 0}
+.add{width:100%;background:var(--gold);border:0;padding:10px;border-radius:8px;font-weight:bold}
+#cart{position:fixed;top:0;left:0;width:340px;max-width:100%;height:100%;background:var(--card);transform:translateX(-100%);transition:.25s;z-index:10;padding:20px;overflow:auto}
+#cart.open{transform:none}#cart input{width:100%;padding:10px;margin:5px 0;border-radius:6px;border:1px solid #444;background:#0d0d0d;color:var(--text);font-family:inherit}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #2a2a2a}.row button{background:none;border:1px solid #555;color:var(--text);width:26px;border-radius:50%}
+footer{text-align:center;padding:30px;opacity:.6;border-top:1px solid #2a2a2a}
+</style></head><body>
+<header><div class="brand" id="brand"></div><button class="cartbtn" onclick="toggle()">السلة (<span id="cnt">0</span>)</button></header>
+<section class="hero"><h1 id="h1"></h1><div id="en" style="letter-spacing:4px;opacity:.7"></div><p id="tag"></p><a href="#shop">تسوّق الآن</a></section>
+<p id="about" style="text-align:center;max-width:700px;margin:30px auto 0;padding:0 20px;line-height:1.9"></p><div class="filters" id="filters"></div><div class="grid" id="shop"></div>
+<aside id="cart"><h2>سلتك</h2><div id="items"></div><h3>الإجمالي: <span id="total">0</span></h3>
+<input id="nm" placeholder="الاسم"><input id="ph" placeholder="رقم الموبايل"><input id="ad" placeholder="العنوان">
+<div id="wb"></div><button class="cartbtn" style="margin-top:10px" onclick="toggle()">إغلاق</button></aside>
+<div id="mod" onclick="if(event.target==this)this.classList.remove('on')"><img class="big" id="big"><div class="th" id="th"></div><button class="cartbtn" style="margin-top:12px" onclick="mod.classList.remove('on')">إغلاق</button></div><footer id="foot"></footer><div id="toast" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#c9a24b;color:#000;padding:10px 22px;border-radius:20px;opacity:0;transition:.3s;z-index:30;pointer-events:none"></div>
+<script>
+if(typeof STORE==="undefined"){document.body.innerHTML="<p style='padding:40px;text-align:center;font-size:22px'>ملف config.js مش موجود. فك ضغط الفولدر كامل (Extract All) وبعدين افتح index.html من جواه.</p>";throw new Error("config.js missing")}
+const about=document.getElementById("about"),brand=document.getElementById("brand"),tag=document.getElementById("tag"),foot=document.getElementById("foot"),items=document.getElementById("items"),total=document.getElementById("total"),cnt=document.getElementById("cnt"),mod=document.getElementById("mod"),big=document.getElementById("big"),th=document.getElementById("th"),nm=document.getElementById("nm"),ph=document.getElementById("ph"),ad=document.getElementById("ad"),wb=document.getElementById("wb"),h1=document.getElementById("h1"),filters=document.getElementById("filters"),shop=document.getElementById("shop");
+const S=STORE,r=document.documentElement.style;for(const k in S.colors)r.setProperty("--"+k,S.colors[k]);
+document.title=S.name;about.textContent=S.about;brand.innerHTML=(S.logo?`<img src="${S.logo}"> `:"")+S.name;h1.textContent=S.name;document.getElementById("en").textContent=S.nameEn;tag.textContent=S.tagline;foot.innerHTML="© "+S.name+"<br>"+`اتصال: <a href="tel:${S.phone}" style="color:inherit">${S.phone}</a> | واتساب: ${S.whatsapp.map(n=>n.replace(/^20/,"0")).join(" | ")}`;
+let cart={};
+function draw(){filters.innerHTML=S.shippingNote+" · "+S.concentration;
+shop.innerHTML=S.products.map(p=>{const d=p.oldPrice?Math.round((1-p.price/p.oldPrice)*100):0;return `<div class="card" style="border-top:4px solid ${p.accent||"#c9a24b"}"><div class="ph" onclick="gal(${p.id})">${p.img?`<img src="${p.img}">`:p.name}</div><div class="b"><h3>${p.name} <small>${p.en||""}</small></h3><small>${p.size}</small><p>${p.desc}</p><div class="price">${p.price} ${S.currency} ${p.oldPrice?`<s style="opacity:.5">${p.oldPrice}</s> <span style="color:#2ecc71">خصم ${d}%</span>`:""}</div><button class="add" onclick="add(${p.id},1)">أضف للسلة</button></div></div>`}).join("")}
+function add(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];upd();if(n>0){toast("تمت الإضافة إلى السلة");document.getElementById("cart").classList.add("open")}}
+let tt;function toast(m){let e=document.getElementById("toast");e.textContent=m;e.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>e.style.opacity=0,1800)}
+function upd(){let t=0,c=0;items.innerHTML=Object.keys(cart).map(id=>{const p=S.products.find(x=>x.id==id),q=cart[id];t+=p.price*q;c+=q;return `<div class="row"><span>${p.name}</span><span><button onclick="add(${id},-1)">-</button> ${q} <button onclick="add(${id},1)">+</button></span></div>`}).join("")||"<p>السلة فارغة</p>";total.textContent=t+" "+S.currency;cnt.textContent=c}
+function gal(id){const p=S.products.find(x=>x.id==id);const g=p.gallery||(p.img?[p.img]:[]);if(!g.length)return;show(g,0);mod.classList.add("on")}
+function show(g,i){big.src=g[i];th.innerHTML=g.length>1?g.map((u,j)=>`<img class="${j==i?"on":""}" src="${u}" onclick='show(${JSON.stringify(g)},${j})'>`).join(""):""}
+function toggle(){document.getElementById("cart").classList.toggle("open")}
+wb.innerHTML=S.whatsapp.map((n,i)=>`<button class="add" style="margin-top:6px" onclick="order(${i})">أطلب عبر واتساب (${n.replace(/^20/,"0")})</button>`).join("")+`<a class="add" href="tel:${S.phone}" style="display:block;text-align:center;text-decoration:none;margin-top:6px;background:none;border:1px solid var(--gold);color:var(--gold)">اتصل بنا (${S.phone})</a>`;
+function order(i){if(!Object.keys(cart).length)return;let m=`طلب جديد من ${S.name}:\n`;let t=0;for(const id in cart){const p=S.products.find(x=>x.id==id);m+=`- ${p.name} × ${cart[id]}\n`;t+=p.price*cart[id]}
+m+=`الإجمالي: ${t} ${S.currency}\nالاسم: ${nm.value}\nالموبايل: ${ph.value}\nالعنوان: ${ad.value}`;open("https://wa.me/"+S.whatsapp[i]+"?text="+encodeURIComponent(m))}
+draw();upd();
+</script></body></html>
