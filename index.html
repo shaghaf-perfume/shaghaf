@@ -14,11 +14,15 @@ header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-
 nav{display:flex;gap:26px}nav a{text-decoration:none;color:var(--gold2);font-size:18px}nav a:hover{color:#fff}
 .cartbtn{background:none;border:1px solid var(--gold);color:var(--gold2);padding:6px 18px;border-radius:30px;font-size:17px;transition:.2s}.cartbtn:hover{background:var(--gold);color:#1a0509}
 /* hero */
-.hero{position:relative;text-align:center;padding:70px 20px 90px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#5a1220 0%,#2b0911 45%,#1a0509 80%)}
-.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#c9a24b0a 0 1px,transparent 1px 26px),repeating-linear-gradient(-45deg,#c9a24b0a 0 1px,transparent 1px 26px);pointer-events:none}
-.hero>*{position:relative}.hero .lg{width:min(320px,62vw);filter:drop-shadow(0 6px 24px #c9a24b44)}
+.hero{position:relative;min-height:min(92vh,900px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 22px 52px;overflow:hidden;background:#1a0509}
+.hero-art{position:absolute;inset:0;z-index:0}.hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 34%}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(26,5,9,.90) 0%,rgba(26,5,9,.42) 5%,rgba(26,5,9,0) 16%,rgba(26,5,9,0) 40%,rgba(26,5,9,.18) 52%,rgba(26,5,9,.66) 66%,rgba(26,5,9,.95) 84%,#1a0509 100%)}
+.hero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.6'/></svg>")}
+.hero-txt{position:relative;z-index:2;max-width:720px}.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hero h1{margin:0 0 12px;font-size:clamp(27px,3.5vw,44px);font-weight:700;line-height:1.35;color:#fdf6e8;text-shadow:0 2px 22px rgba(26,5,9,.85),0 1px 3px rgba(26,5,9,.9)}
+.hero .sub{margin:0;font-size:clamp(15px,1.5vw,19px);color:#f0d698;text-shadow:0 1px 14px rgba(26,5,9,.9)}
+.hero .cta{margin-top:24px}
 .orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:14px auto;max-width:360px}.orn:before,.orn:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.orn:after{transform:scaleX(-1)}
-.hero .tg{font-size:13px;color:var(--gold2)}.hero h1{margin:14px 0 6px;font-size:clamp(24px,4.4vw,40px);font-weight:400;color:var(--cream)}
 .cta{display:inline-block;margin-top:24px;padding:13px 44px;border-radius:40px;text-decoration:none;font-weight:700;font-size:20px;color:#1a0509;background:linear-gradient(120deg,#b98c34,#f1d995 50%,#b98c34);box-shadow:0 8px 26px #c9a24b33;transition:.25s}.cta:hover{transform:translateY(-2px);box-shadow:0 12px 32px #c9a24b55}
 /* strip */
 .strip{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 38px;padding:16px 20px;background:#0f0306;border-top:1px solid #c9a24b44;border-bottom:1px solid #c9a24b44;color:var(--gold2);font-size:17px}
@@ -55,17 +59,16 @@ footer img{height:60px}footer .ct{margin:14px 0;color:var(--gold2)}footer .ct a{
 /* modal */
 #mod{display:none;position:fixed;inset:0;background:#000d;z-index:20;align-items:center;justify-content:center;flex-direction:column;padding:16px}#mod.on{display:flex}#mod .big{max-width:94%;max-height:66vh;border-radius:6px;border:1px solid var(--gold)}#mod .th{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap;justify-content:center}#mod .th img{width:58px;height:54px;object-fit:cover;border-radius:4px;cursor:pointer;border:2px solid transparent}#mod .th img.on{border-color:var(--gold)}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a0509;padding:10px 24px;border-radius:30px;opacity:0;transition:.3s;z-index:30;pointer-events:none;font-weight:700}
-@media(max-width:700px){body{font-size:18px}header{padding:8px 14px}nav{display:none}.brand span{display:none}.hero{padding:44px 16px 64px}.sec{padding:50px 14px 10px}.grid{grid-template-columns:1fr 1fr;gap:12px}.ph{height:190px}.card .b{padding:12px 8px 14px}.card h3{font-size:23px}.card .d{font-size:15px;line-height:1.4}.price b{font-size:22px}.add{font-size:16px;padding:8px}.badge{font-size:13px;top:8px;right:8px}.story{grid-template-columns:1fr;margin:50px 14px 0}.story div{padding:26px 20px}.strip{gap:4px 22px;font-size:15px}.grid .card:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}}
+@media(max-width:1000px){.hero{min-height:0;display:block;padding:0 0 34px;background:#1a0509}.hero-art{position:relative;inset:auto;margin:16px 16px 0;border:1px solid #c9a24b3d;border-radius:3px;overflow:hidden;box-shadow:0 12px 34px #0009}.hero-art img{width:100%;height:auto;object-fit:contain}.hero:before,.hero:after{display:none}.hero-txt{padding:26px 20px 0;max-width:none}.hero .sub{font-size:17px}.hero .cta{margin-top:18px;padding:12px 38px;font-size:19px}}@media(max-width:700px){body{font-size:18px}header{padding:8px 14px}.hero-art{margin:12px 12px 0}.hero-txt{padding:22px 18px 0}.hero .sub{font-size:15px}.hero .cta{margin-top:16px;padding:11px 30px;font-size:17px}nav{display:none}.brand span{display:none}.sec{padding:50px 14px 10px}.grid{grid-template-columns:1fr 1fr;gap:12px}.ph{height:190px}.card .b{padding:12px 8px 14px}.card h3{font-size:23px}.card .d{font-size:15px;line-height:1.4}.price b{font-size:22px}.add{font-size:16px;padding:8px}.badge{font-size:13px;top:8px;right:8px}.story{grid-template-columns:1fr;margin:50px 14px 0}.story div{padding:26px 20px}.strip{gap:4px 22px;font-size:15px}.grid .card:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}}
 </style></head><body>
 <header><a class="brand" href="#top"><img src="img/logo-gold.png" alt="شغف"><span class="en">Shaghaf</span></a>
 <nav><a href="#shop">العطور</a><a href="#about">قصتنا</a><a href="#how">طريقة الطلب</a></nav>
 <button class="cartbtn" onclick="toggle()">السلة (<span id="cnt">0</span>)</button></header>
-<section class="hero" id="top"><img class="lg" src="img/logo-gold.png" alt="شغف">
-<div class="orn">◆</div><div class="tg en">Scents that define you</div>
-<h1 id="h1"></h1><a class="cta" href="#shop">اكتشف المجموعة</a></section>
+<section class="hero" id="top"><div class="hero-art"><img id="heroImg" src="img/hero-bg.jpg" alt="شغف للعطور"></div>
+<div class="hero-txt"><h1 id="heroT" class="vh"></h1><p class="sub" id="heroS"></p><a class="cta" href="#shop">اكتشف المجموعة</a></div></section>
 <div class="strip"><span>Extrait de Parfum</span><span id="ship"></span><span>الطلب عبر واتساب</span></div>
 <section class="sec" id="shop"><div class="sh"><span class="en">The Collection</span><h2 class="goldtxt">مجموعة شغف</h2></div><div class="grid" id="grid"></div>
-<div class="story" id="about"><img src="img/banner.jpg" alt="شغف"><div><span class="en" style="font-size:12px;color:var(--gold)">Our Story</span><h2 class="goldtxt">عن شغف</h2><p id="about-t"></p></div></div></section>
+<div class="story" id="about"><img src="img/story.jpg" alt="شغف"><div><span class="en" style="font-size:12px;color:var(--gold)">Our Story</span><h2 class="goldtxt">عن شغف</h2><p id="about-t"></p></div></div></section>
 <section class="sec" id="how"><div class="sh"><span class="en">How to order</span><h2 class="goldtxt">اطلب في 3 خطوات</h2></div>
 <div class="steps"><div class="step"><i>١</i><b>اختار عطرك</b><small>أضف العطور اللي تعجبك للسلة</small></div><div class="step"><i>٢</i><b>اكتب بياناتك</b><small>الاسم والموبايل والعنوان</small></div><div class="step"><i>٣</i><b>أكّد على واتساب</b><small>بنتواصل معاك ونوصلك لباب البيت</small></div></div></section>
 <footer><img src="img/logo-gold.png" alt=""><div class="orn">◆</div><div class="ct" id="ct"></div><small id="cp"></small></footer>
@@ -77,7 +80,7 @@ footer img{height:60px}footer .ct{margin:14px 0;color:var(--gold2)}footer .ct a{
 <script>
 if(typeof STORE==="undefined"){document.body.innerHTML="<p style='padding:40px;text-align:center;font-size:22px'>ملف config.js مش موجود. فك ضغط الفولدر كامل (Extract All) وبعدين افتح index.html من جواه.</p>";throw new Error("config.js missing")}
 const $=i=>document.getElementById(i),S=STORE,items=$("items"),total=$("total"),cnt=$("cnt"),mod=$("mod"),big=$("big"),th=$("th"),nm=$("nm"),ph=$("ph"),ad=$("ad"),nt=$("nt");
-document.title=S.name+" | "+S.nameEn;$("h1").textContent=S.tagline;$("about-t").textContent=S.about;$("ship").textContent=S.shippingNote.split(".")[0];
+document.title=S.name+" | "+S.nameEn;$("heroT").textContent=S.tagline;$("heroS").textContent=S.heroSub;if(S.heroImage)$("heroImg").src=S.heroImage;$("about-t").textContent=S.about;$("ship").textContent=S.shippingNote.split(".")[0];
 const wn=n=>n.replace(/^20/,"0");
 $("ct").innerHTML=`<a href="tel:${S.phone}">اتصال: ${S.phone}</a>`+S.whatsapp.map(n=>`<a href="https://wa.me/${n}">واتساب: ${wn(n)}</a>`).join("");$("cp").textContent="© "+S.name+" · "+S.shippingNote;
 let cart={};
