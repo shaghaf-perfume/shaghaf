@@ -96,10 +96,14 @@ function order(i){if(!Object.keys(cart).length){toast("السلة فارغة");r
 const no="SH-"+String(Date.now()).slice(-6),dt=new Date().toLocaleDateString("ar-EG",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
 let t=0,sv=0,lines=[],n=1;
 for(const id in cart){const p=S.products.find(x=>x.id==id),q=cart[id],lt=p.price*q;t+=lt;if(p.oldPrice)sv+=(p.oldPrice-p.price)*q;lines.push((n++)+". "+p.name+" ("+p.size+")\n   "+q+" × "+p.price+" = "+lt+" "+S.currency)}
-let m="🧾 *فاتورة طلب - "+S.name+"*\n━━━━━━━━━━━━━━\nرقم الطلب: #"+no+"\nالتاريخ: "+dt+"\n\n*المنتجات:*\n"+lines.join("\n")+"\n\n━━━━━━━━━━━━━━\n";
+let m="🧾 *فاتورة طلب - "+S.name+"*\n------------\nرقم الطلب: #"+no+"\nالتاريخ: "+dt+"\n\n*المنتجات:*\n"+lines.join("\n")+"\n\n------------\n";
 if(sv>0)m+="إجمالي الخصم: -"+sv+" "+S.currency+"\n";
-m+="*الإجمالي: "+t+" "+S.currency+"*\nالشحن: حسب المحافظة ويتحمله العميل\n━━━━━━━━━━━━━━\n\n*بيانات العميل:*\nالاسم: "+nm.value+"\nالموبايل: "+ph.value+"\nالعنوان: "+ad.value;
+m+="*الإجمالي: "+t+" "+S.currency+"*\nالشحن: حسب المحافظة ويتحمله العميل\n------------\n\n*بيانات العميل:*\nالاسم: "+nm.value+"\nالموبايل: "+ph.value+"\nالعنوان: "+ad.value;
 if(nt.value)m+="\nملاحظات: "+nt.value;
-m+="\n\nشكراً لطلبك من "+S.name+" 🌹";open("https://wa.me/"+S.whatsapp[i]+"?text="+encodeURIComponent(m))}
+m+="\n\nشكراً لطلبك من "+S.name;
+const url="https://wa.me/"+S.whatsapp[i]+"?text="+encodeURIComponent(m);window.LAST_WA=url;
+let fb=$("wafb");if(!fb){fb=document.createElement("a");fb.id="wafb";fb.style.cssText="display:block;margin:10px 0;text-align:center;color:#c9a24b;text-decoration:underline";$("wb").appendChild(fb)}
+fb.href=url;fb.textContent="لو واتساب مفتحش، اضغط هنا لإكمال الطلب";
+location.href=url}
 upd();
 </script></body></html>
