@@ -5,7 +5,7 @@ window.STORE = {
   name: "شغف للعطور",
   nameEn: "SHAGHAF PERFUMES",
   tagline: "لكل شخصية عطر، ولكل عطر حكاية",
-    heroSub: "خمس عطور · 50 مل · من 220 جنيه",
+    heroSub: "",
   heroImage: "img/hero-bg.jpg", // صورة خلفية الهيرو
   phone: "01094876267", // رقم الاتصال فقط (بدون واتساب)
   whatsapp: ["201041804505"], // أرقام واتساب الطلبات بصيغة دولية بدون +

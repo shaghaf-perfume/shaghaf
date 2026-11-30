@@ -43,8 +43,8 @@ nav{display:flex;gap:26px}nav a{text-decoration:none;color:var(--gold2);font-siz
 .add{width:100%;background:none;border:1px solid var(--gold);color:var(--gold2);padding:10px;border-radius:40px;font-size:18px;font-weight:700;transition:.25s}.add:hover,.add.fill{background:linear-gradient(120deg,#b98c34,#f1d995 50%,#b98c34);color:#1a0509;border-color:transparent}
 @media(min-width:1100px){.grid{grid-template-columns:repeat(5,1fr);gap:18px}.card h3{font-size:26px}.ph{height:250px}}
 /* story */
-.story{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:1000px;margin:70px auto 0;border:1px solid #c9a24b55;border-radius:6px;overflow:hidden;background:var(--wine2)}
-.story img{width:100%;height:100%;object-fit:cover;min-height:280px}.story div{padding:40px 34px;display:flex;flex-direction:column;justify-content:center}.story h2{margin:0 0 10px;font-size:32px}.story p{margin:0;color:#e2d6c0dd}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:1000px;margin:70px auto 0;border:1px solid #c9a24b55;border-radius:6px;overflow:hidden;background:#3e0805}
+.story img{width:100%;height:100%;object-fit:contain;min-height:280px;background:#3e0805;display:block}.story div{padding:40px 34px;display:flex;flex-direction:column;justify-content:center}.story h2{margin:0 0 10px;font-size:32px}.story p{margin:0;color:#e2d6c0dd}
 /* how */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;max-width:1000px;margin:0 auto}.step{text-align:center;padding:24px 16px;border:1px solid #c9a24b33;border-radius:6px;background:#2b091188}.step i{display:block;font-style:normal;font-size:34px;color:var(--gold)}.step b{display:block;color:var(--cream);font-size:21px}.step small{color:#e2d6c0bb;font-size:16px}
 footer{margin-top:80px;text-align:center;padding:44px 20px 34px;background:#0f0306;border-top:1px solid #c9a24b55}
@@ -68,7 +68,7 @@ footer img{height:60px}footer .ct{margin:14px 0;color:var(--gold2)}footer .ct a{
 <div class="hero-txt"><h1 id="heroT" class="vh"></h1><p class="sub" id="heroS"></p><a class="cta" href="#shop">اكتشف المجموعة</a></div></section>
 <div class="strip"><span>Extrait de Parfum</span><span id="ship"></span><span>الطلب عبر واتساب</span></div>
 <section class="sec" id="shop"><div class="sh"><span class="en">The Collection</span><h2 class="goldtxt">مجموعة شغف</h2></div><div class="grid" id="grid"></div>
-<div class="story" id="about"><img src="img/story.jpg" alt="شغف"><div><span class="en" style="font-size:12px;color:var(--gold)">Our Story</span><h2 class="goldtxt">عن شغف</h2><p id="about-t"></p></div></div></section>
+<div class="story" id="about"><img src="img/story-logo.png" alt="شغف"><div><span class="en" style="font-size:12px;color:var(--gold)">Our Story</span><h2 class="goldtxt">عن شغف</h2><p id="about-t"></p></div></div></section>
 <section class="sec" id="how"><div class="sh"><span class="en">How to order</span><h2 class="goldtxt">اطلب في 3 خطوات</h2></div>
 <div class="steps"><div class="step"><i>١</i><b>اختار عطرك</b><small>أضف العطور اللي تعجبك للسلة</small></div><div class="step"><i>٢</i><b>اكتب بياناتك</b><small>الاسم والموبايل والعنوان</small></div><div class="step"><i>٣</i><b>أكّد على واتساب</b><small>بنتواصل معاك ونوصلك لباب البيت</small></div></div></section>
 <footer><img src="img/logo-gold.png" alt=""><div class="orn">◆</div><div class="ct" id="ct"></div><small id="cp"></small></footer>
@@ -80,7 +80,7 @@ footer img{height:60px}footer .ct{margin:14px 0;color:var(--gold2)}footer .ct a{
 <script>
 if(typeof STORE==="undefined"){document.body.innerHTML="<p style='padding:40px;text-align:center;font-size:22px'>ملف config.js مش موجود. فك ضغط الفولدر كامل (Extract All) وبعدين افتح index.html من جواه.</p>";throw new Error("config.js missing")}
 const $=i=>document.getElementById(i),S=STORE,items=$("items"),total=$("total"),cnt=$("cnt"),mod=$("mod"),big=$("big"),th=$("th"),nm=$("nm"),ph=$("ph"),ad=$("ad"),nt=$("nt");
-document.title=S.name+" | "+S.nameEn;$("heroT").textContent=S.tagline;$("heroS").textContent=S.heroSub;if(S.heroImage)$("heroImg").src=S.heroImage;$("about-t").textContent=S.about;$("ship").textContent=S.shippingNote.split(".")[0];
+document.title=S.name+" | "+S.nameEn;$("heroT").textContent=S.tagline;$("heroS").textContent=S.heroSub||"";if(!S.heroSub)$("heroS").style.display="none";if(S.heroImage)$("heroImg").src=S.heroImage;$("about-t").textContent=S.about;$("ship").textContent=S.shippingNote.split(".")[0];
 const wn=n=>n.replace(/^20/,"0");
 $("ct").innerHTML=`<a href="tel:${S.phone}">اتصال: ${S.phone}</a>`+S.whatsapp.map(n=>`<a href="https://wa.me/${n}">واتساب: ${wn(n)}</a>`).join("");$("cp").textContent="© "+S.name+" · "+S.shippingNote;
 let cart={};
