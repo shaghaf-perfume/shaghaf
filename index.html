@@ -112,7 +112,7 @@ $("rv").innerHTML=r+`<div class="tot">الإجمالي: ${t} ${S.currency}</div>
 function esc(x){return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function gal(id){const p=S.products.find(x=>x.id==id);const g=p.gallery||(p.img?[p.img]:[]);if(!g.length)return;show(g,0);mod.classList.add("on")}
 function show(g,i){big.src=g[i];th.innerHTML=g.length>1?g.map((u,j)=>`<img class="${j==i?"on":""}" src="${u}" onclick='show(${JSON.stringify(g)},${j})'>`).join(""):""}
-function toggle(){const o=$("cart").classList.toggle("open");$("ov").classList.toggle("on",o);if(o)go(1)}
+go(1);function toggle(){const o=$("cart").classList.toggle("open");$("ov").classList.toggle("on",o);if(o)go(1)}
 $("wb").innerHTML=`<button class="wa fill" id="sob" onclick="siteOrder()">اطلب من الموقع</button>`+S.whatsapp.map((n,i)=>`<button class="wa fill" onclick="order(${i})">أطلب عبر واتساب (${wn(n)})</button>`).join("")+`<a class="wa" href="tel:${S.phone}">اتصل بنا (${S.phone})</a>`;
 function build(){const no="SH-"+String(Date.now()).slice(-6),dt=new Date().toLocaleDateString("ar-EG",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
 let t=0,sv=0,lines=[],n=1;
@@ -154,7 +154,7 @@ ${(S.details&&S.details[p.id])?`<p class="pdd">${S.details[p.id].d}</p>${S.detai
 $("pd").classList.add("on");$("pd").scrollTop=0;document.body.style.overflow="hidden";if(push)history.pushState({p:id},"","#p"+id);else if(location.hash!="#p"+id)history.replaceState({p:id},"","#p"+id)}
 function pdImg(j){const g=pdp.gallery&&pdp.gallery.length?pdp.gallery:[pdp.img];$("pdm").src=g[j];document.querySelectorAll(".pdth img").forEach((e,k)=>e.classList.toggle("on",k==j))}
 function pdQ(n){pdq=Math.max(1,pdq+n);$("pdqn").textContent=pdq}
-function pdAdd(go){add(pdp.id,pdq);const e=$("pdc");if(e)e.textContent=cnt.textContent;$("cart").classList.add("open");$("ov").classList.add("on");go(1)}
+function pdAdd(buy){add(pdp.id,pdq);const e=$("pdc");if(e)e.textContent=cnt.textContent;$("cart").classList.add("open");$("ov").classList.add("on");go(1)}
 function pdClose(){$("pd").classList.remove("on");document.body.style.overflow="";if(/^#p\d+/.test(location.hash))history.pushState(null,"",location.pathname+location.search)}
 window.addEventListener("popstate",()=>{const m=location.hash.match(/^#p(\d+)/);if(m)pdOpen(m[1],0);else{$("pd").classList.remove("on");document.body.style.overflow=""}});
 {const m=location.hash.match(/^#p(\d+)/);if(m)pdOpen(m[1],0)}
